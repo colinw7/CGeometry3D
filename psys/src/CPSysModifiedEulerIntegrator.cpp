@@ -14,12 +14,12 @@ step(double t)
   s_->clearForces();
   s_->applyForces();
 
-  double halftt = 0.5f*t*t;
+  double halftt = 0.5*t*t;
 
   uint numParticles = s_->numberOfParticles();
 
   for (uint i = 0; i < numParticles; i++) {
-    auto *p = s_->getParticle(int(i));
+    auto *p = s_->getParticle(i);
 
     if (p->isFree()) {
       double ax = p->force()->x()/p->mass();

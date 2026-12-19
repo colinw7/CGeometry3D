@@ -73,6 +73,14 @@ CPSysSystem::
 tick(double t)
 {
   integrator_->step(t);
+
+  auto i = particles_.iterator();
+
+  while (i.hasNext()) {
+    auto *p = i.next();
+
+    p->updateParticle();
+  }
 }
 
 CPSysParticle *
@@ -189,7 +197,7 @@ void
 CPSysSystem::
 clearForces()
 {
-  ParticleArray::Iterator i = particles_.iterator();
+  auto i = particles_.iterator();
 
   while (i.hasNext()) {
     auto *p = i.next();

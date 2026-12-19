@@ -36,7 +36,7 @@ class CPSysSystem {
   double drag() const { return drag_; }
   void setDrag(double d);
 
-  void tick(double t=1.0);
+  virtual void tick(double t=1.0);
 
   virtual CPSysParticle *makeParticle(double mass=1.0, double x=0.0, double y=0.0, double z=0.0);
 

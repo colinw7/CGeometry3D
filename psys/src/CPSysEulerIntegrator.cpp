@@ -17,16 +17,14 @@ step(double t)
   uint numParticles = s_->numberOfParticles();
 
   for (uint i = 0; i < numParticles; i++) {
-    auto *p = s_->getParticle(int(i));
+    auto *p = s_->getParticle(i);
 
     if (p->isFree()) {
-      p->velocity()->add(p->force()->x()/(p->mass()*t),
-                         p->force()->y()/(p->mass()*t),
-                         p->force()->z()/(p->mass()*t));
+      //p->velocity()->add(p->force()->divideBy(p->mass()*t));
+      p->velocity()->add(p->force()->multiplyBy(t/p->mass()));
 
-      p->position()->add(p->velocity()->x()/t,
-                         p->velocity()->y()/t,
-                         p->velocity()->z()/t);
+      //p->position()->add(p->velocity()->divideBy(t));
+      p->position()->add(p->velocity()->multiplyBy(t));
     }
   }
 }

@@ -9,6 +9,31 @@ CPSysParticle(double m) :
   force_    = new CPSysVector3D();
 }
 
+CPSysParticle::
+CPSysParticle(const CPSysParticle &p)
+{
+  position_ = new CPSysVector3D();
+  velocity_ = new CPSysVector3D();
+  force_    = new CPSysVector3D();
+
+  *position_ = *p.position_;
+  *velocity_ = *p.velocity_;
+  *force_    = *p.force_;
+
+  mass_  = p.mass_;
+  age_   = p.age_;
+  dead_  = p.dead_;
+  fixed_ = p.fixed_;
+}
+
+CPSysParticle::
+~CPSysParticle()
+{
+  delete position_;
+  delete velocity_;
+  delete force_;
+}
+
 double
 CPSysParticle::
 distanceTo(CPSysParticle *p) const
@@ -41,9 +66,23 @@ setPosition(double x, double y, double z)
 
 void
 CPSysParticle::
+setPosition(CPSysVector3D *p)
+{
+  position_->set(p);
+}
+
+void
+CPSysParticle::
 setVelocity(double x, double y, double z)
 {
   velocity_->set(x, y, z);
+}
+
+void
+CPSysParticle::
+setVelocity(CPSysVector3D *p)
+{
+  velocity_->set(p);
 }
 
 void
@@ -71,5 +110,5 @@ reset()
   velocity_->clear();
   force_   ->clear();
 
-  mass_ = 1.0f;
+  mass_ = 1.0;
 }
